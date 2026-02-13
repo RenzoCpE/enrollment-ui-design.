@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADEi University - Student Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #018383;
+            --primary-light: #89a1c2;
+            --accent: #fdac48;
+            --accent-dark: #9d7f5d;
+            --text: #1a1a1a;
+            --text-light: #666;
+            --bg: #fafaf8;
+            --bg-section: #ffffff;
+            --border: #e0ddd6;
+            --error: #e62626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f3ef 0%, #fafaf8 100%);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-section);
+            box-shadow: 0 8px 40px rgba(26, 35, 50, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 3rem 3rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(200, 168, 130, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            color: var(--accent);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        form {
+            padding: 3rem;
+        }
+
+        fieldset {
+            border: none;
+            margin-bottom: 3rem;
+            padding: 0;
+            animation: fadeIn 0.5s ease-out backwards;
+        }
+
+        fieldset:nth-child(1) { animation-delay: 0.1s; }
+        fieldset:nth-child(2) { animation-delay: 0.2s; }
+        fieldset:nth-child(3) { animation-delay: 0.3s; }
+        fieldset:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        legend {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--accent);
+            width: 100%;
+            letter-spacing: -0.3px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row.two-col {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .form-row.three-col {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .form-row.four-col {
+            grid-template-columns: 2fr 1.5fr 1fr 0.8fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.2px;
+        }
+
+        label .required {
+            color: var(--error);
+            margin-left: 2px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            border: 1.5px solid var(--border);
+            border-radius: 2px;
+            background: var(--bg);
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(200, 168, 130, 0.1);
+        }
+
+        /* Only show red border for email if it has value but no @ */
+        input[type="email"].error {
+            border-color: var(--error);
+        }
+
+        /* Only show red border for tel if it has value but contains non-numeric */
+        input[type="tel"].error {
+            border-color: var(--error);
+        }
+
+        /* Only show red border for zip code if it has value but contains non-numeric */
+        input[type="text"]#zipCode.error {
+            border-color: var(--error);
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: opacity(0.6);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%231a2332' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 3rem;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            accent-color: var(--accent-dark);
+        }
+
+        .radio-option label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .submit-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        button[type="submit"],
+        button[type="reset"] {
+            padding: 1rem 3rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(26, 35, 50, 0.2);
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 35, 50, 0.3);
+        }
+
+        button[type="reset"] {
+            background: transparent;
+            color: var(--text-light);
+            border: 1.5px solid var(--border);
+        }
+
+        button[type="reset"]:hover {
+            background: var(--bg);
+            border-color: var(--text-light);
+        }
+
+        .school-section {
+            background: var(--bg);
+            padding: 1.5rem;
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .school-section h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 1.25rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+
+            .header {
+                padding: 2rem 1.5rem;
+            }
+
+            .header h1 {
+                font-size: 1.75rem;
+            }
+
+            form {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-row.two-col,
+            .form-row.three-col,
+            .form-row.four-col {
+                grid-template-columns: 1fr;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .submit-section {
+                flex-direction: column;
+            }
+
+            button[type="submit"],
+            button[type="reset"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 style="text-align: center; font-family: Georgia, Bold; font-size: 60px; color: white; -webkit-text-stroke: 0.5px orange;">ADEi University</h1>
+            <hr class="divider">
+            <p style="text-align: center; font-family: verdana; font-size: 20px;">STUDENT REGISTRATION FORM</p>
+        </div>
+
+        <form id="registrationForm">
+            <!-- PERSONAL INFORMATION -->
+            <fieldset>
+                <legend style="font-family: Lucida Console; font-size: 22px;">Personal Information</legend>
+                
+                <div class="form-row four-col">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="middleName">Middle Name</label>
+                        <input type="text" id="middleName" name="middleName">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="suffix">Suffix</label>
+                        <input type="text" id="suffix" name="suffix" placeholder="Jr., Sr., III">
+                    </div>
+                </div>
+
+                <div class="form-row three-col">
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date of Birth <span class="required">*</span></label>
+                        <input type="date" id="dateOfBirth" name="dateOfBirth" onkeydown="return false" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender <span class="required">*</span></label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="non-binary">Non-binary</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="nationality">Nationality <span class="required">*</span></label>
+                        <select id="nationality" name="nationality" required>
+                            <option value="">Select Nationality</option>
+                            <option value="filipino">Filipino</option>
+                            <option value="american">American</option>
+                            <option value="chinese">Chinese</option>
+                            <option value="japanese">Japanese</option>
+                            <option value="korean">Korean</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="religion">Religion</label>
+                        <input type="text" id="religion" name="religion">
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- CONTACT DETAILS -->
+            <fieldset>
+                <legend style="font-family: Lucida Console; font-size: 22px;">Contact Details</legend>
+                
+                <div class="form-row two-col">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobileNumber">Mobile Number <span class="required">*</span></label>
+                        <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="+63" maxlength="11" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="landline">Landline</label>
+                        <input type="tel" id="landline" name="landline" maxlength="7">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="street">Street Address <span class="required">*</span></label>
+                        <input type="text" id="street" name="street" required>
+                    </div>
+                </div>
+
+                <div class="form-row three-col">
+                    <div class="form-group">
+                        <label for="barangay">Barangay <span class="required">*</span></label>
+                        <input type="text" id="barangay" name="barangay" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City <span class="required">*</span></label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="province">Province <span class="required">*</span></label>
+                        <input type="text" id="province" name="province" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="zipCode">Zip Code <span class="required">*</span></label>
+                        <input type="text" id="zipCode" name="zipCode" maxlength="4" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- ACADEMIC HISTORY -->
+            <fieldset>
+                <legend style="font-family: Lucida Console; font-size: 22px;">Academic History</legend>
+                
+                <!-- Grade School -->
+                <div class="school-section">
+                    <h3>Grade School</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gsName">School Name <span class="required">*</span></label>
+                            <input type="text" id="gsName" name="gsName" required>
+                        </div>
+                    </div>
+                    <div class="form-row two-col">
+                        <div class="form-group">
+                            <label for="gsYearGraduated">Year Graduated <span class="required">*</span></label>
+                            <input type="number" id="gsYearGraduated" name="gsYearGraduated" min="1900" max="2026" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gsAddress">School Address <span class="required">*</span></label>
+                            <input type="text" id="gsAddress" name="gsAddress" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Junior High School -->
+                <div class="school-section">
+                    <h3>Junior High School</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jhsName">School Name <span class="required">*</span></label>
+                            <input type="text" id="jhsName" name="jhsName" required>
+                        </div>
+                    </div>
+                    <div class="form-row two-col">
+                        <div class="form-group">
+                            <label for="jhsYearGraduated">Year Graduated <span class="required">*</span></label>
+                            <input type="number" id="jhsYearGraduated" name="jhsYearGraduated" min="1900" max="2026" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jhsAddress">School Address <span class="required">*</span></label>
+                            <input type="text" id="jhsAddress" name="jhsAddress" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Senior High School -->
+                <div class="school-section">
+                    <h3>Senior High School</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="shsName">School Name <span class="required">*</span></label>
+                            <input type="text" id="shsName" name="shsName" required>
+                        </div>
+                    </div>
+                    <div class="form-row three-col">
+                        <div class="form-group">
+                            <label for="shsYearGraduated">Year Graduated <span class="required">*</span></label>
+                            <input type="number" id="shsYearGraduated" name="shsYearGraduated" min="1900" max="2026" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gradeAverage">Grade Average <span class="required">*</span></label>
+                            <input type="number" id="gradeAverage" name="gradeAverage" step="0.01" min="0" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shsAddress">School Address <span class="required">*</span></label>
+                            <input type="text" id="shsAddress" name="shsAddress" required>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- ENROLLMENT CHOICES -->
+            <fieldset>
+                <legend style="font-family: Lucida Console; font-size: 22px;">Enrollment Choices</legend>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Academic Level <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="undergraduate" name="academicLevel" value="undergraduate" required onchange="updateProgramOptions()">
+                                <label for="undergraduate">Undergraduate</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="graduate" name="academicLevel" value="graduate" required onchange="updateProgramOptions()">
+                                <label for="graduate">Graduate</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row two-col">
+                    <div class="form-group">
+                        <label>Semester <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="firstSem" name="semester" value="first" required>
+                                <label for="firstSem">First</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="secondSem" name="semester" value="second" required>
+                                <label for="secondSem">Second</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Campus <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="manila" name="campus" value="manila" required>
+                                <label for="manila">Manila</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="quezonCity" name="campus" value="quezon-city" required>
+                                <label for="quezonCity">Quezon City</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row two-col">
+                    <div class="form-group">
+                        <label for="collegeDepartment">College Department <span class="required">*</span></label>
+                        <select id="collegeDepartment" name="collegeDepartment" required onchange="updateDegreeOptions()">
+                            <option value="">Select Department</option>
+                            <option value='College of Engineering and Architecture'>College of Engineering and Architecture</option>
+                            <option value='College of Computer Studies'>College of Computer Studies</option>
+                            <option value='College of Business Education'>College of Business Education</option>
+                            <option value='College of Arts'>College of Arts</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="degreeProgram">Degree Program <span class="required">*</span></label>
+                        <select id="degreeProgram" name="degreeProgram" required>
+                            <option value="">Select Program</option>
+                            
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="submit-section">
+                <button type="submit">Submit Registration</button>
+                <button type="reset">Clear Form</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Program data structure
+        const programs = {
+            undergraduate: {
+                'College of Engineering and Architecture': [
+                    'BS Architecture',
+                    'BS Chemical Engineering',
+                    'BS Civil Engineering',
+                    'BS Computer Engineering',
+                    'BS Electrical Engineering',
+                    'BS Electronics Engineering',
+                    'BS Industrial Engineering',
+                    'BS Mechanical Engineering'
+                ],
+                'College of Computer Studies': [
+                    'BS Computer Science',
+                    'BS Data Science and Analytics',
+                    'BS Entertainment and Multimedia Computing',
+                    'BS Information Technology'
+                ],
+                'College of Business Education': [
+                    'BS Accountancy',
+                    'BS Accounting Information System',
+                    'BS Business Administration - Financial Management',
+                    'BS Business Administration - Human Resource Management',
+                    'BS Business Administration - Logistics and Supply Chain Management',
+                    'BS Business Administration - Marketing Management'
+                ],
+                'College of Arts': [
+                    'Bachelor of Arts in English Language',
+                    'Bachelor of Arts in Political Science'
+                ]
+            },
+            graduate: {
+                'Doctorate Degrees': [
+                    'Doctor in Information Technology',
+                    'Doctor of Engineering with Specialization in Computer Engineering',
+                    'Doctor of Philosophy in Computer Science'
+                ],
+                'Master\'s Degrees': [
+                    'Master in Information Systems',
+                    'Master in Information Technology',
+                    'Master in Logistics and Supply Chain Management',
+                    'Master of Engineering with Specialization in Civil Engineering',
+                    'Master of Engineering with Specialization in Computer Engineering',
+                    'Master of Engineering with Specialization in Electrical Engineering',
+                    'Master of Engineering with Specialization in Electronics Engineering',
+                    'Master of Engineering with Specialization in Industrial Engineering',
+                    'Master of Engineering with Specialization in Mechanical Engineering',
+                    'Master of Science in Computer Science'
+                ]
+            }
+        };
+
+        // Update program options based on academic level
+        function updateProgramOptions() {
+            const academicLevel = document.querySelector('input[name="academicLevel"]:checked');
+            const departmentSelect = document.getElementById('collegeDepartment');
+            const degreeSelect = document.getElementById('degreeProgram');
+            
+            // Clear existing options
+            departmentSelect.innerHTML = '<option value="">Select Department</option>';
+            degreeSelect.innerHTML = '<option value="">Select Program</option>';
+            
+            if (academicLevel) {
+                const level = academicLevel.value;
+                const departments = Object.keys(programs[level]);
+                
+                departments.forEach(dept => {
+                    const option = document.createElement('option');
+                    option.value = dept;
+                    option.textContent = dept;
+                    departmentSelect.appendChild(option);
+                });
+            }
+        }
+
+        // Update degree options based on selected department
+        function updateDegreeOptions() {
+            const academicLevel = document.querySelector('input[name="academicLevel"]:checked');
+            const department = document.getElementById('collegeDepartment').value;
+            const degreeSelect = document.getElementById('degreeProgram');
+            
+            degreeSelect.innerHTML = '<option value="">Select Program</option>';
+            
+            if (academicLevel && department) {
+                const level = academicLevel.value;
+                const degrees = programs[level][department];
+                
+                if (degrees) {
+                    degrees.forEach(degree => {
+                        const option = document.createElement('option');
+                        option.value = degree;
+                        option.textContent = degree;
+                        degreeSelect.appendChild(option);
+                    });
+                }
+            }
+        }
+
+        // Form submission handler
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Additional validation
+            const email = document.getElementById('email').value;
+            const mobileNumber = document.getElementById('mobileNumber').value;
+            const landline = document.getElementById('landline').value;
+            const zipCode = document.getElementById('zipCode').value;
+            
+            // Email validation - must contain @
+            if (!email.includes('@')) {
+                alert('Email address must contain @ symbol');
+                document.getElementById('email').focus();
+                return false;
+            }
+            
+            // Mobile number validation - only numbers and exactly 11 digits
+            const phonePattern = /^[0-9]+$/;
+            if (!phonePattern.test(mobileNumber)) {
+                alert('Mobile number must contain only numbers');
+                document.getElementById('mobileNumber').focus();
+                return false;
+            }
+            if (mobileNumber.length !== 11) {
+                alert('Mobile number must be exactly 11 digits');
+                document.getElementById('mobileNumber').focus();
+                return false;
+            }
+            
+            // Landline validation - only numbers and exactly 7 digits (if provided)
+            if (landline) {
+                if (!phonePattern.test(landline)) {
+                    alert('Landline must contain only numbers');
+                    document.getElementById('landline').focus();
+                    return false;
+                }
+                if (landline.length !== 7) {
+                    alert('Landline must be exactly 7 digits');
+                    document.getElementById('landline').focus();
+                    return false;
+                }
+            }
+            
+            // Zip code validation - only numbers and exactly 4 digits
+            if (!phonePattern.test(zipCode)) {
+                alert('Zip code must contain only numbers');
+                document.getElementById('zipCode').focus();
+                return false;
+            }
+            if (zipCode.length !== 4) {
+                alert('Zip code must be exactly 4 digits');
+                document.getElementById('zipCode').focus();
+                return false;
+            }
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            console.log('Registration Data:', data);
+            
+            // Show success message
+            alert('Registration submitted successfully!\n\nThank you for registering at ADEi University.');
+            
+            // Optionally reset form
+            // this.reset();
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set max date for date of birth to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateOfBirth').setAttribute('max', today);
+            
+            // Get input elements
+            const mobileInput = document.getElementById('mobileNumber');
+            const landlineInput = document.getElementById('landline');
+            const emailInput = document.getElementById('email');
+            const zipCodeInput = document.getElementById('zipCode');
+            
+            // Real-time validation for phone numbers - only allow numbers
+            function validatePhoneInput(e) {
+                const char = String.fromCharCode(e.which || e.keyCode);
+                // Allow: backspace, delete, tab, escape, enter
+                if ([8, 9, 27, 13, 46].indexOf(e.keyCode) !== -1) {
+                    return;
+                }
+                // Only allow numbers
+                if (!/[0-9]/.test(char)) {
+                    e.preventDefault();
+                }
+            }
+            
+            // Real-time validation for zip code - only allow numbers
+            function validateZipInput(e) {
+                const char = String.fromCharCode(e.which || e.keyCode);
+                // Allow: backspace, delete, tab, escape, enter
+                if ([8, 9, 27, 13, 46].indexOf(e.keyCode) !== -1) {
+                    return;
+                }
+                // Only allow numbers
+                if (!/[0-9]/.test(char)) {
+                    e.preventDefault();
+                }
+            }
+            
+            // Apply keypress validation
+            mobileInput.addEventListener('keypress', validatePhoneInput);
+            landlineInput.addEventListener('keypress', validatePhoneInput);
+            zipCodeInput.addEventListener('keypress', validateZipInput);
+            
+            // Visual validation for email - check for @ symbol
+            function validateEmail() {
+                if (emailInput.value.length > 0 && !emailInput.value.includes('@')) {
+                    emailInput.classList.add('error');
+                } else {
+                    emailInput.classList.remove('error');
+                }
+            }
+            
+            // Visual validation for mobile number - check if only numbers and exactly 11 digits
+            function validateMobile() {
+                const phonePattern = /^[0-9]+$/;
+                if (mobileInput.value.length > 0) {
+                    if (!phonePattern.test(mobileInput.value) || mobileInput.value.length !== 11) {
+                        mobileInput.classList.add('error');
+                    } else {
+                        mobileInput.classList.remove('error');
+                    }
+                } else {
+                    mobileInput.classList.remove('error');
+                }
+            }
+            
+            // Visual validation for landline - check if only numbers and exactly 7 digits
+            function validateLandline() {
+                const phonePattern = /^[0-9]+$/;
+                if (landlineInput.value.length > 0) {
+                    if (!phonePattern.test(landlineInput.value) || landlineInput.value.length !== 7) {
+                        landlineInput.classList.add('error');
+                    } else {
+                        landlineInput.classList.remove('error');
+                    }
+                } else {
+                    landlineInput.classList.remove('error');
+                }
+            }
+            
+            // Visual validation for zip code - check if only numbers and exactly 4 digits
+            function validateZipCode() {
+                const numberPattern = /^[0-9]+$/;
+                if (zipCodeInput.value.length > 0) {
+                    if (!numberPattern.test(zipCodeInput.value) || zipCodeInput.value.length !== 4) {
+                        zipCodeInput.classList.add('error');
+                    } else {
+                        zipCodeInput.classList.remove('error');
+                    }
+                } else {
+                    zipCodeInput.classList.remove('error');
+                }
+            }
+            
+            // Add input event listeners for real-time validation
+            emailInput.addEventListener('input', validateEmail);
+            emailInput.addEventListener('blur', validateEmail);
+            
+            mobileInput.addEventListener('input', validateMobile);
+            mobileInput.addEventListener('blur', validateMobile);
+            
+            landlineInput.addEventListener('input', validateLandline);
+            landlineInput.addEventListener('blur', validateLandline);
+            
+            zipCodeInput.addEventListener('input', validateZipCode);
+            zipCodeInput.addEventListener('blur', validateZipCode);
+        });
+    </script>
+</body>
+</html>
